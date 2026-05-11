@@ -1,0 +1,82 @@
+[
+  {
+    "id": "srv-001", "hostname": "prod-web-01.dc.internal",
+    "ip_address": "10.10.1.1", "status": "online",
+    "rack_id": "RACK-A01", "rack_unit": 1,
+    "cpu_model": "Intel Xeon Gold 6338", "cpu_cores": 32, "ram_gb": 256, "storage_tb": 2.0,
+    "os": "Ubuntu 24.04 LTS", "workload": "Kubernetes Node",
+    "owner_team": "Platform Engineering", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-002", "hostname": "prod-web-02.dc.internal",
+    "ip_address": "10.10.1.2", "status": "online",
+    "rack_id": "RACK-A01", "rack_unit": 2,
+    "cpu_model": "Intel Xeon Gold 6338", "cpu_cores": 32, "ram_gb": 256, "storage_tb": 2.0,
+    "os": "Ubuntu 24.04 LTS", "workload": "Kubernetes Node",
+    "owner_team": "Platform Engineering", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-003", "hostname": "prod-db-01.dc.internal",
+    "ip_address": "10.10.1.10", "status": "online",
+    "rack_id": "RACK-A02", "rack_unit": 1,
+    "cpu_model": "AMD EPYC 9354", "cpu_cores": 32, "ram_gb": 512, "storage_tb": 10.0,
+    "os": "Rocky Linux 9.3", "workload": "PostgreSQL 17 Primary",
+    "owner_team": "Database Team", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-004", "hostname": "dev-app-01.dc.internal",
+    "ip_address": "10.10.2.1", "status": "offline",
+    "rack_id": "RACK-B04", "rack_unit": 3,
+    "cpu_model": "Intel Xeon Silver 4314", "cpu_cores": 16, "ram_gb": 64, "storage_tb": 1.0,
+    "os": "Ubuntu 22.04 LTS", "workload": "Dev Environment",
+    "owner_team": "Backend Dev", "last_seen": "2026-05-28T14:00:00+00:00"
+  },
+  {
+    "id": "srv-005", "hostname": "prod-cache-01.dc.internal",
+    "ip_address": "10.10.1.20", "status": "online",
+    "rack_id": "RACK-A03", "rack_unit": 1,
+    "cpu_model": "Intel Xeon Gold 6230", "cpu_cores": 20, "ram_gb": 128, "storage_tb": 0.5,
+    "os": "Ubuntu 24.04 LTS", "workload": "Redis Cluster",
+    "owner_team": "Platform Engineering", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-006", "hostname": "prod-mon-01.dc.internal",
+    "ip_address": "10.10.1.30", "status": "online",
+    "rack_id": "RACK-B01", "rack_unit": 1,
+    "cpu_model": "Intel Xeon Silver 4314", "cpu_cores": 16, "ram_gb": 64, "storage_tb": 5.0,
+    "os": "Ubuntu 24.04 LTS", "workload": "Monitoring Stack (Prometheus/Grafana)",
+    "owner_team": "SRE Team", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-007", "hostname": "prod-stor-01.dc.internal",
+    "ip_address": "10.10.1.40", "status": "maintenance",
+    "rack_id": "RACK-B02", "rack_unit": 2,
+    "cpu_model": "Intel Xeon Silver 4310", "cpu_cores": 12, "ram_gb": 32, "storage_tb": 100.0,
+    "os": "TrueNAS SCALE", "workload": "NFS Storage",
+    "owner_team": "Storage Team", "last_seen": "2026-05-29T22:00:00+00:00"
+  },
+  {
+    "id": "srv-008", "hostname": "prod-gpu-01.dc.internal",
+    "ip_address": "10.10.1.50", "status": "online",
+    "rack_id": "RACK-A04", "rack_unit": 1,
+    "cpu_model": "AMD EPYC 9654", "cpu_cores": 96, "ram_gb": 1024, "storage_tb": 4.0,
+    "os": "Ubuntu 24.04 LTS", "workload": "AI/ML Training (4x H100)",
+    "owner_team": "Data Science", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-009", "hostname": "prod-lb-01.dc.internal",
+    "ip_address": "10.10.1.100", "status": "online",
+    "rack_id": "RACK-A01", "rack_unit": 42,
+    "cpu_model": "Intel Xeon Gold 6230", "cpu_cores": 20, "ram_gb": 64, "storage_tb": 0.5,
+    "os": "Ubuntu 24.04 LTS", "workload": "Load Balancer (HAProxy)",
+    "owner_team": "Network Team", "last_seen": "2026-05-30T08:00:00+00:00"
+  },
+  {
+    "id": "srv-010", "hostname": "prod-bkp-01.dc.internal",
+    "ip_address": "10.10.1.60", "status": "online",
+    "rack_id": "RACK-B03", "rack_unit": 1,
+    "cpu_model": "Intel Xeon Bronze 3206R", "cpu_cores": 8, "ram_gb": 32, "storage_tb": 50.0,
+    "os": "Rocky Linux 9.3", "workload": "Backup Service (Velero/Restic)",
+    "owner_team": "SRE Team", "last_seen": "2026-05-30T04:00:00+00:00"
+  }
+]

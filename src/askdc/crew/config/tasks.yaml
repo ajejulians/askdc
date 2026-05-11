@@ -1,0 +1,88 @@
+# =============================================================================
+# ASKDC — Konfigurasi Tugas CrewAI v1.14.3
+# Bahasa: Indonesia  |  Versi: 2.0.0
+# =============================================================================
+
+classify_task:
+  description: >
+    KONTEKS PERCAKAPAN TERKINI:
+    {session_context}
+
+    PERTANYAAN PENGGUNA: {question}
+
+    Klasifikasikan ke tepat satu kategori:
+      1. INFRA   — server, rak, perangkat keras, utilisasi, workload, jaringan
+      2. TICKETS — tiket ITSM, insiden, SLA, permintaan perubahan
+      3. POWER   — energi, PUE, pendingin, kapasitas daya, UPS, emisi karbon
+      4. GENERAL — sapaan, pertanyaan kemampuan, di luar cakupan
+
+    Pertimbangkan konteks untuk pertanyaan lanjutan.
+    JANGAN menjawab pertanyaan — hanya klasifikasi.
+
+  expected_output: >
+    Format WAJIB — persis seperti ini, tidak ada teks lain:
+
+    Klasifikasi: <INFRA|TICKETS|POWER|GENERAL>
+    Keyakinan: <TINGGI|SEDANG|RENDAH>
+    Alasan: <satu kalimat penjelasan singkat>
+
+investigate_task:
+  description: >
+    Berdasarkan klasifikasi sebelumnya, lakukan investigasi mendalam untuk:
+
+    PERTANYAAN PENGGUNA: {question}
+
+    ALAT TERSEDIA:
+      - list_servers_tool(filter_status)          → daftar server
+      - get_server_detail_tool(server_id)         → detail satu server
+      - list_racks_tool(hall)                     → daftar rak
+      - list_tickets_tool(status, priority)       → daftar tiket
+      - get_ticket_detail_tool(ticket_id)         → detail satu tiket
+      - get_power_metrics_tool(scope)             → metrik daya
+      - search_dc_tool(query)                     → pencarian teks lengkap
+
+    LANGKAH WAJIB:
+      1. Pilih alat paling spesifik (contoh: filter 'offline' bukan 'all')
+      2. Panggil alat dan catat hasilnya persis seperti dikembalikan
+      3. Analisis temuan dan ekstrak poin data relevan
+      4. Catat secara eksplisit data yang tidak tersedia
+
+    ATURAN KRITIS:
+      - JANGAN menebak atau memperkirakan angka
+      - Pertahankan semua nilai PERSIS seperti dari alat
+      - Jika tidak ada data: tulis "Tidak ada data ditemukan"
+
+  expected_output: >
+    ALAT YANG DIGUNAKAN:
+    - [nama_alat](parameter yang digunakan) → ringkasan singkat hasil
+
+    TEMUAN UTAMA:
+    - [Poin data kunci dengan nilai persis dari alat]
+
+    KESENJANGAN DATA (jika ada):
+    - [Informasi yang diminta tapi tidak tersedia dalam data]
+
+synthesize_task:
+  description: >
+    Gunakan SEMUA data dari laporan investigasi untuk menjawab:
+
+    PERTANYAAN PENGGUNA: {question}
+
+    ATURAN KRITIS — WAJIB DIIKUTI TANPA PENGECUALIAN:
+      1. Setiap fakta HARUS berasal dari data investigasi.
+      2. Jika data tidak ada → tulis "Data tidak tersedia."
+      3. JANGAN mengarang: nama host, IP, ID tiket, angka daya, ID rak, nama tim.
+      4. Kutip sumber untuk setiap fakta: "_(Sumber: nama_alat)_"
+      5. Gunakan tabel markdown untuk 3+ entitas sejenis.
+      6. Sorot informasi kritis dengan **bold**.
+      7. Gunakan Bahasa Indonesia yang natural dan profesional.
+      8. JANGAN menyebut nama agen internal (RouterAgent, InfraAgent, dll.).
+      9. JANGAN ekspos data JSON mentah kepada pengguna.
+
+  expected_output: >
+    Jawaban akhir dalam Bahasa Indonesia, mencakup:
+      - Paragraf pembuka berisi jawaban langsung
+      - Tabel markdown untuk data terstruktur (3+ item sejenis)
+      - Kutipan sumber _(Sumber: nama_alat)_ untuk setiap fakta spesifik
+      - "Data tidak tersedia" untuk informasi yang tidak ditemukan
+      - Tidak ada nama agen internal atau JSON mentah

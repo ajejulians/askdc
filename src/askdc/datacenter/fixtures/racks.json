@@ -1,0 +1,18 @@
+[
+  {"id": "RACK-A01", "hall": "HALL-A", "row": "ROW-01", "position": 1,
+   "total_units": 42, "used_units": 38, "max_power_kw": 20.0, "current_power_kw": 15.2, "server_count": 3},
+  {"id": "RACK-A02", "hall": "HALL-A", "row": "ROW-01", "position": 2,
+   "total_units": 42, "used_units": 20, "max_power_kw": 20.0, "current_power_kw": 12.4, "server_count": 1},
+  {"id": "RACK-A03", "hall": "HALL-A", "row": "ROW-02", "position": 1,
+   "total_units": 42, "used_units": 15, "max_power_kw": 15.0, "current_power_kw": 8.1, "server_count": 2},
+  {"id": "RACK-A04", "hall": "HALL-A", "row": "ROW-02", "position": 2,
+   "total_units": 42, "used_units": 10, "max_power_kw": 40.0, "current_power_kw": 35.6, "server_count": 1},
+  {"id": "RACK-B01", "hall": "HALL-B", "row": "ROW-01", "position": 1,
+   "total_units": 42, "used_units": 12, "max_power_kw": 15.0, "current_power_kw": 6.8, "server_count": 1},
+  {"id": "RACK-B02", "hall": "HALL-B", "row": "ROW-01", "position": 2,
+   "total_units": 42, "used_units": 8,  "max_power_kw": 15.0, "current_power_kw": 4.2, "server_count": 1},
+  {"id": "RACK-B03", "hall": "HALL-B", "row": "ROW-02", "position": 1,
+   "total_units": 42, "used_units": 5,  "max_power_kw": 10.0, "current_power_kw": 3.1, "server_count": 1},
+  {"id": "RACK-B04", "hall": "HALL-B", "row": "ROW-02", "position": 2,
+   "total_units": 42, "used_units": 18, "max_power_kw": 15.0, "current_power_kw": 9.3, "server_count": 1}
+]

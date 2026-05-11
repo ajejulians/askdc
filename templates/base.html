@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASKDC — Intelligence Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@450&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            indigo: '#6366f1',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            violet: '#8b5cf6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'reveal': 'reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
+                    },
+                    keyframes: {
+                        reveal: {
+                            '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="https://unpkg.com/hyperscript.org@0.9.14"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style type="text/css">
+        :root {
+            --surface-sunken: #f8fafc;
+            --surface-base: #ffffff;
+            --surface-elevated: rgba(255, 255, 255, 0.8);
+            --border-subtle: rgba(0, 0, 0, 0.05);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+        }
+
+        .dark {
+            --surface-sunken: #020617;
+            --surface-base: #0f172a;
+            --surface-elevated: rgba(30, 41, 59, 0.8);
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--surface-sunken);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease;
+        }
+
+        .glass {
+            background: var(--surface-elevated);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .glass-card {
+            background: var(--surface-elevated);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mesh-gradient {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+        }
+
+        .chat-bubble-user {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 24px 24px 4px 24px;
+        }
+
+        .chat-bubble-assistant {
+            background: var(--surface-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px 24px 24px 4px;
+        }
+
+        .markdown-body pre {
+            background: #020617;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .markdown-body th {
+            background: rgba(99, 102, 241, 0.05);
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .markdown-body td {
+            padding: 0.75rem;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased mesh-gradient">
+
+    <nav class="glass sticky top-0 z-50 px-4 sm:px-8 h-16 flex items-center">
+        <div class="max-w-6xl mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-4 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-500 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105 duration-300">
+                    <svg width="24" height="24" class="text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold font-display leading-none tracking-tight">ASKDC</h1>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <p class="text-[10px] uppercase font-bold tracking-widest text-muted opacity-60">Intelligence Core</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-3">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-500 uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                        API: Operational
+                    </div>
+                    <div class="h-4 w-px bg-slate-200 dark:bg-white/10"></div>
+                    <span id="session-status" class="text-[11px] font-bold text-muted opacity-60">
+                        SESSION: <span id="session-id-display" class="font-mono text-indigo-500">NEW</span>
+                    </span>
+                </div>
+                
+                <button id="theme-toggle" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-slate-200 dark:hover:bg-white/5 transition-all text-muted hover:text-slate-900 dark:hover:text-white" 
+                    _="on click toggle .dark on <html/> then
+                       if <html/> matches .dark set localStorage.theme to 'dark' else set localStorage.theme to 'light' end">
+                    <svg class="w-5 h-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 flex flex-col" role="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+
+        document.body.addEventListener('htmx:configRequest', function(evt) {
+            var sessionId = localStorage.getItem('askdc_session_id');
+            if (sessionId) evt.detail.headers['X-Session-Id'] = sessionId;
+        });
+
+        function showToast(msg) {
+            var el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 glass px-6 py-3 rounded-2xl text-sm font-medium shadow-2xl z-[1000] animate-reveal';
+            setTimeout(function() { el.remove(); }, 3000);
+        }
+    </script>
+</body>
+</html>

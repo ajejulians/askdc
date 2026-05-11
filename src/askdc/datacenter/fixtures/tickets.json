@@ -1,0 +1,75 @@
+[
+  {
+    "id": "TKT-0998", "title": "Mati mendadak dev-app-01",
+    "description": "Server srv-004 tidak dapat diakses sejak 28 Mei 2026. Dugaan kerusakan catu daya.",
+    "status": "open", "priority": "low", "category": "Hardware",
+    "assigned_to": null, "created_at": "2026-05-28T14:30:00+00:00",
+    "updated_at": "2026-05-28T14:30:00+00:00",
+    "sla_due_at": "2026-06-07T23:59:00+00:00",
+    "resolution_notes": null, "related_asset_id": "srv-004"
+  },
+  {
+    "id": "TKT-1042", "title": "Pemeliharaan terjadwal RACK-B02 - penggantian drive NFS",
+    "description": "Penggantian 4 HDD 16TB pada prod-stor-01. Estimasi downtime 2-3 jam.",
+    "status": "in_progress", "priority": "medium", "category": "Pemeliharaan",
+    "assigned_to": "Budi Santoso", "created_at": "2026-05-27T09:00:00+00:00",
+    "updated_at": "2026-05-29T22:00:00+00:00",
+    "sla_due_at": "2026-05-30T06:00:00+00:00",
+    "resolution_notes": null, "related_asset_id": "srv-007"
+  },
+  {
+    "id": "TKT-1055", "title": "Peningkatan suhu HALL-A ROW-02 di atas ambang batas",
+    "description": "Sensor suhu HALL-A ROW-02 menunjukkan 28°C (batas: 25°C). Kemungkinan filter AC tersumbat.",
+    "status": "open", "priority": "high", "category": "Cooling",
+    "assigned_to": "Ahmad Fauzi", "created_at": "2026-05-30T06:15:00+00:00",
+    "updated_at": "2026-05-30T07:00:00+00:00",
+    "sla_due_at": "2026-05-30T12:00:00+00:00",
+    "resolution_notes": null, "related_asset_id": "RACK-A04"
+  },
+  {
+    "id": "TKT-1060", "title": "UPS HALL-B dalam mode bypass - baterai perlu diganti",
+    "description": "UPS utama HALL-B menunjukkan BYPASS. Baterai melewati batas usia 5 tahun. Server HALL-B tidak terlindungi.",
+    "status": "open", "priority": "critical", "category": "Power",
+    "assigned_to": "Siti Rahayu", "created_at": "2026-05-30T01:00:00+00:00",
+    "updated_at": "2026-05-30T07:30:00+00:00",
+    "sla_due_at": "2026-05-30T17:00:00+00:00",
+    "resolution_notes": null, "related_asset_id": null
+  },
+  {
+    "id": "TKT-1021", "title": "Permintaan penambahan kapasitas RAM prod-db-01",
+    "description": "prod-db-01 mencapai 92% utilisasi RAM saat peak load. Permintaan dari 512GB ke 1TB.",
+    "status": "open", "priority": "medium", "category": "Capacity",
+    "assigned_to": "Dewi Lestari", "created_at": "2026-05-25T10:00:00+00:00",
+    "updated_at": "2026-05-26T15:00:00+00:00",
+    "sla_due_at": "2026-06-10T23:59:00+00:00",
+    "resolution_notes": null, "related_asset_id": "srv-003"
+  },
+  {
+    "id": "TKT-0987", "title": "Sertifikat SSL prod-web-01 kedaluwarsa",
+    "description": "Sertifikat SSL api.company.com kedaluwarsa 15 Juni 2026. Perlu pembaruan segera.",
+    "status": "in_progress", "priority": "high", "category": "Security",
+    "assigned_to": "Rizki Pratama", "created_at": "2026-05-20T08:00:00+00:00",
+    "updated_at": "2026-05-29T11:00:00+00:00",
+    "sla_due_at": "2026-06-10T23:59:00+00:00",
+    "resolution_notes": null, "related_asset_id": "srv-001"
+  },
+  {
+    "id": "TKT-0950", "title": "Migrasi Kubernetes cluster ke versi 1.30",
+    "description": "Upgrade K8s 1.28 → 1.30 pada prod-web-01 dan prod-web-02. Rolling update, zero downtime.",
+    "status": "closed", "priority": "medium", "category": "Software",
+    "assigned_to": "Platform Engineering", "created_at": "2026-05-10T09:00:00+00:00",
+    "updated_at": "2026-05-22T18:00:00+00:00",
+    "sla_due_at": "2026-05-25T23:59:00+00:00",
+    "resolution_notes": "Upgrade berhasil. Semua node berjalan di versi 1.30.2. Zero downtime.",
+    "related_asset_id": null
+  },
+  {
+    "id": "TKT-1001", "title": "Backup gagal pada prod-bkp-01 selama 3 hari",
+    "description": "Backup Velero gagal sejak 27 Mei 2026. Timeout ke object storage. Perlu cek network policy.",
+    "status": "open", "priority": "high", "category": "Backup",
+    "assigned_to": null, "created_at": "2026-05-30T05:00:00+00:00",
+    "updated_at": "2026-05-30T05:00:00+00:00",
+    "sla_due_at": "2026-05-31T12:00:00+00:00",
+    "resolution_notes": null, "related_asset_id": "srv-010"
+  }
+]
